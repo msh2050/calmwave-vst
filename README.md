@@ -1,5 +1,7 @@
 # Calmwave
 
+**English** · [العربية](README.ar.md)
+
 **Voice cleanup in three knobs — a standalone app and a VST3 plugin with a small neural network, written in Rust.**
 
 <p align="center">
