@@ -1,0 +1,13 @@
+Calmwave's own voice / echo / background network (dsp/model/calmwave_net.bin) was trained with
+speech from the LibriSpeech ASR corpus, "dev-clean" and "test-clean" subsets (80 speakers):
+
+  LibriSpeech ASR corpus, by Vassil Panayotov, Guoguo Chen, Daniel Povey and Sanjeev Khudanpur.
+  https://www.openslr.org/12
+  Licence: Creative Commons Attribution 4.0 International (CC BY 4.0),
+  https://creativecommons.org/licenses/by/4.0/
+
+  V. Panayotov, G. Chen, D. Povey and S. Khudanpur, "Librispeech: an ASR corpus based on public
+  domain audio books," ICASSP 2015.
+
+The speech was mixed with generated rooms and backgrounds to make training examples. No
+LibriSpeech audio is included in the plugin or the app; only the learned network weights are.

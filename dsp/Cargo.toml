@@ -1,0 +1,12 @@
+[package]
+name = "calmwave-dsp"
+version = "0.1.0"
+edition = "2021"
+description = "Voice / ambience / echo splitting engine shared by the Calmwave app and VST3 plugin"
+license = "MIT"
+
+[dependencies]
+realfft = "3.5"
+
+[dev-dependencies]
+hound = "3.5"

@@ -1,0 +1,42 @@
+# Calmwave as a VST3 plugin. Kept as its own project (own [workspace]) so the standalone app
+# never depends on fetching the plugin framework.
+#
+# Build:   powershell -File build-vst3.ps1      (from this folder)
+# Result:  bundle/Calmwave.vst3  -> copy to C:\Program Files\Common Files\VST3
+#
+# Note: the VST3 interface bindings used by nih-plug are GPLv3, so a distributed build of this
+# plugin falls under the GPLv3.
+
+[package]
+name = "calmwave_vst3"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+[workspace]
+
+[lib]
+# "lib" as well as "cdylib" so the preview program below can use the plugin
+crate-type = ["cdylib", "lib"]
+
+[features]
+# A little program that opens the plugin's window on its own (no DAW needed):
+#   cargo run --release --features standalone --bin calmwave-preview -- --backend dummy
+# Set CALMWAVE_PREVIEW_DEMO=1 to feed it a speech clip so the window has something to show.
+standalone = ["nih_plug/standalone"]
+
+[[bin]]
+name = "calmwave-preview"
+path = "src/bin/preview.rs"
+required-features = ["standalone"]
+
+[dependencies]
+calmwave-dsp = { path = "../dsp" }
+# pinned to one revision so a build next year is the same plugin; update on purpose
+nih_plug = { git = "https://github.com/robbert-vdh/nih-plug.git", rev = "de421011f41a6d10fc8c7a6084e4f4dee0143683", default-features = false, features = ["vst3"] }
+nih_plug_egui = { git = "https://github.com/robbert-vdh/nih-plug.git", rev = "de421011f41a6d10fc8c7a6084e4f4dee0143683" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = "symbols"

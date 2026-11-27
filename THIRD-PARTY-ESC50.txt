@@ -1,0 +1,21 @@
+If dsp/model/calmwave_net.bin was trained with real background recordings, they came from the
+ESC-50 collection, and this notice applies to it (see README.md, "Training the network yourself"):
+
+  ESC-50: Dataset for Environmental Sound Classification, by Karol J. Piczak.
+  https://github.com/karoldvl/ESC-50    https://dx.doi.org/10.7910/DVN/YDEPUT
+  K. J. Piczak, "ESC: Dataset for Environmental Sound Classification," Proceedings of the 23rd
+  ACM International Conference on Multimedia, 2015, https://dx.doi.org/10.1145/2733373.2806390
+
+  Licence of the collection as a whole: Creative Commons Attribution-NonCommercial 3.0,
+  http://creativecommons.org/licenses/by-nc/3.0/ . The individual clips come from Freesound and
+  carry CC0, CC BY or CC BY-NC licences, listed in the LICENSE file of the ESC-50 repository.
+
+How Calmwave used it: the recordings (sirens, car horns, vacuum cleaners, engines and similar
+sounds; human sounds were left out) were mixed with LibriSpeech speech to make training examples
+(folds 1-3), checked during training (fold 4) and used to test the result (fold 5). No ESC-50
+audio is included in the plugin or the app; only the learned network weights are.
+
+Because of the NonCommercial term, treat a network trained with ESC-50 as being for personal,
+non-commercial use. Before selling or otherwise distributing Calmwave commercially, retrain
+without ESC-50 (leave the folder train/data/esc50 out and run the steps in README.md again) or
+get your own legal advice on whether the trained weights are covered.

@@ -1,0 +1,11 @@
+# build output
+**/target/
+vst3/bundle/
+
+# training data, intermediate models and caches (tens of GB)
+train/data/
+__pycache__/
+*.pyc
+
+# development screenshots (the ones used by the README live in docs/images/)
+shots/
